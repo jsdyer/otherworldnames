@@ -5,8 +5,16 @@
 Explore IAU-approved place names on the Moon and Mars. Start with the Martian crater [Canso](https://coolcode.ca/otherworldnames/#feature=1006), named for a Nova Scotia town. Select mapped feature centres, search names and recorded origins, filter by feature type or the Gazetteer's country/cultural group, and share a direct link to any feature. Lettered lunar craters can be included with the satellite-features switch.
 
 <!-- coolcode:guide -->
-Open One name, two worlds and compare Balboa. The lunar crater honours Vasco Nuñez de Balboa, while its Martian namesake takes its name from a town in Panama. Try Copernicus or Adams, then locate either feature in the atlas. The November edition has 134 shared spellings after excluding lettered satellite features.
+Guess which Mars crater is widest, then zoom in on Yellowknife. Pick any crater name under the circles to locate it on Mars and read its record. In the atlas, open One name, two worlds and compare Balboa on Mars and the Moon.
 <!-- /coolcode:guide -->
+
+## Canadian names on Mars
+
+[Play the first trio](https://coolcode.ca/otherworldnames/#rings=canada&view=play) · [Compare the diameters](https://coolcode.ca/otherworldnames/#rings=canada&view=answer) · [Open Gander in the atlas](https://coolcode.ca/otherworldnames/#feature=2089)
+
+Gander spans 36.08 km on Mars, Banff about 5 km and Yellowknife just 120 metres. Gander is about 301 times as wide as Yellowknife. The Gazetteer reports each crater’s diameter in kilometres. The comparison uses the unrounded figures. The illustration depicts an imagined landscape. On the answer chart the circle diameters share one scale until you magnify the smallest crater. A dashed marker helps you find the centre of a subpixel crater.
+
+Ten trios cover 29 Martian craters whose Gazetteer entries identify a Canadian town as the origin of the name. The build embeds just the needed measurements from the same snapshot, so you can play while the full atlas loads. Each trio has stable IDs. Sharing copies a round with or without its answer. No choice is transmitted or stored. Use Open atlas to skip the game or Play crater quiz to return.
 
 ## Crater Light
 

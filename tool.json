@@ -1,7 +1,7 @@
 {
   "id": "otherworldnames",
   "title": "Otherworld Names",
-  "description": "Compare shared Moon and Mars names, explore their origins, and find low-angle sunlight at lunar craters from Langley or Halifax.",
+  "description": "Compare Mars craters named after Canadian towns, explore Moon and Mars name origins, and plan lunar observations from Langley or Halifax.",
   "category": "field-kit",
   "tags": [
     "Moon",
@@ -13,7 +13,11 @@
     "astronomy",
     "name origins",
     "JPL Horizons",
-    "lunar observing"
+    "lunar observing",
+    "crater quiz",
+    "Canadian towns",
+    "Gander",
+    "Yellowknife"
   ],
   "icon": "moon-star",
   "url": "/otherworldnames/",

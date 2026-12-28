@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#151834"/><stop offset=".36" stop-color="#6e3b58"/><stop offset=".58" stop-color="#f89269"/><stop offset="1" stop-color="#ffc589"/>
+    </linearGradient>
+    <linearGradient id="land" x2=".35" y2="1">
+      <stop stop-color="#ffb166"/><stop offset=".5" stop-color="#db633d"/><stop offset="1" stop-color="#84343a"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="1" y2=".28">
+      <stop stop-color="#381931"/><stop offset=".55" stop-color="#99403d"/><stop offset="1" stop-color="#ee8451"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffd488" stop-opacity=".65"/><stop offset="1" stop-color="#ffad56" stop-opacity="0"/></radialGradient>
+    <g id="crater">
+      <path d="M-210 4 -198-12 -170-27 -123-35 -73-45 -21-43 28-48 92-42 152-36 180-22 205-17 218 5 204 22 167 36 135 53 73 56 15 65 -57 59 -105 55 -158 44 -191 25Z" fill="#d66139"/>
+      <ellipse cy="12" rx="204" ry="47" fill="#e67242"/>
+      <ellipse rx="203" ry="42" fill="#ffd184"/>
+      <ellipse cy="3" rx="192" ry="39" fill="url(#wall)"/>
+      <ellipse cx="13" cy="15" rx="153" ry="23" fill="#b84e38"/>
+      <path d="M-183-7Q-102-43 56-31L7-24 -16-7 -35-10 -78 7 -102 3 -123 16 -91 32Q-218 18-183-7" fill="#572338"/>
+      <path d="M165-12 126 5 139-9 109-2 119-11 62-6 83-18 48-25Q133-24 165-12" fill="#ffb76a"/>
+      <path d="M-59 19 -23 13 12-1 18 5 34 4 58 15 8 22Z" fill="#6c2935"/>
+      <path d="m12-1 6 6 16-1 24 11-22-1-8-5-9 2-8 4Z" fill="#ffe09a"/>
+      <path d="M-177 13Q-34 65 194 9Q172 32 65 45L61 52 29 45 5 53 -45 45 -62 50 -77 42 -127 44Z" fill="#ffad5d"/>
+      <path d="m-154 28 -38 12 15-17 -19-3 -22 16 -11-5 -19 12 30-6 71 17 54-13Z" fill="#91363b"/>
+      <path d="M-100-22q-43 7-60 17M95 32l66-14" fill="none" stroke="#ffdc89" stroke-width="3"/>
+    </g>
+    <path id="star" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="#fff4d1"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v380H0z"/>
+  <g fill="#fff3c8">
+    <circle cx="454" cy="134" r="133" fill="url(#glow)"/><circle cx="454" cy="134" r="49"/>
+    <circle cx="37" cy="84" r="2"/><circle cx="192" cy="92" r="1.5"/><circle cx="238" cy="50" r="2.2"/>
+    <circle cx="374" cy="85" r="1.5"/><circle cx="594" cy="43" r="2.6"/><circle cx="445" cy="32" r="1.8"/>
+    <circle cx="59" cy="33" r="1.5"/><circle cx="301" cy="109" r="1.8"/><circle cx="171" cy="48" r="1.2"/>
+    <use href="#star" x="104" y="81"/><use href="#star" x="329" y="43"/><use href="#star" x="549" y="115"/>
+  </g>
+  <path d="m182 132 77-51 -33 26Z" fill="#ffd497"/>
+  <path fill="#a64c53" d="m0 142 69 8 39 15 61-2 51 9 74-27 25 5 25-12 54 20 73-5 38 15 77-42h54v80H0Z"/>
+  <path fill="#eb8053" d="m0 165 70 5 55 14 63-6 22 5 51-19 41 4 22-9 34 10 57-8 24 13 55-6 61 10 85-12v72H0Z"/>
+  <path fill="url(#land)" d="M0 189 147 180 207 192 307 184 640 185V380H0Z"/>
+  <path d="m0 88 31 31 21-6 34 42 44 9 50 33 114 5-115 9-74-6-105 21Z" fill="#703046"/>
+  <path d="m52 113 48 68 34-2 45 18-49-33-39-9Z" fill="#f78844"/>
+  <path d="m640 120-52 14-39 40-36 16-114 19 172-2 69-16Z" fill="#82343a"/>
+  <path d="m588 134-26 49-45 1 32-10Z" fill="#ffab5d"/>
+  <use href="#crater" transform="translate(535 223) scale(.32 .26)"/>
+  <use href="#crater" transform="translate(90 237) scale(.22 .21)"/>
+  <use href="#crater" transform="translate(317 265) scale(1.01 .97)"/>
+  <g fill="#fb9c57"><path d="m92 301 65-5 37 21-32-8ZM383 330l76-18-45 22ZM573 274l40-10-64 6Z"/><ellipse cx="489" cy="307" rx="6" ry="3"/></g>
+  <path fill="#542137" d="m0 286 35-23 39 28 29-4 76 39 57 4 44 24 82-5 48 19 147-72 83-15V380H0Z"/>
+  <path d="m35 263 19 39 49-15-29 4Zm124 56-30 6-12-9-31-9 16 18 27 10 50-9Zm361-3 36 6 16-13 50-20-65 7Z" fill="#a8463a"/>
+  <path fill="#27162f" d="m0 320 27-9 44 16 53 19 45-4 106 38H0Zm640-14-62 7-36 35-33-11-64 16-43 27h238Z"/>
+</svg>

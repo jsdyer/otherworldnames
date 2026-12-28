@@ -133,7 +133,7 @@ function filter(preferred, locate=false, write=true) {
   choose(candidate,{locate,write});
 }
 
-function changeWorld(name,feature) {
+function changeWorld(name,feature,write=true) {
   body=name;
   document.querySelector('input[name=body][value="'+name+'"]').checked=true;
   byId('query').value='';
@@ -145,7 +145,7 @@ function changeWorld(name,feature) {
   field('map-heading',name+' surface atlas');
   const credit=body==='Mars'?'NASA MGS / MOLA colour-shaded relief':'NASA / LRO WAC global mosaic';
   field('map-caption','Select a dot or choose a name below. Surface backdrop: '+credit+'.');
-  filter(feature || allRecords.get(START[name])?.feature,true);
+  filter(feature || allRecords.get(START[name])?.feature,true,write);
 }
 
 function jump(id) {
@@ -211,7 +211,18 @@ async function start() {
   field('dates','Source exports: Moon '+data.bodies.Moon.generated+' · Mars '+data.bodies.Mars.generated+'. Retrieved '+data.retrieved+' UTC. '+siteDate);
   byId('load-status').hidden=true;byId('workbench').hidden=false;
   const id=new URLSearchParams(location.hash.slice(1)).get('feature');
-  if (id && allRecords.has(Number(id))) jump(id); else changeWorld('Mars');
+  function showFeature(value) {
+    jump(value);
+    const detail = byId('detail-name');
+    detail.tabIndex = -1;
+    detail.focus({preventScroll:true});
+    detail.scrollIntoView({block:'center'});
+  }
+  if (id && allRecords.has(Number(id))) showFeature(id);
+  else {
+    changeWorld('Mars', undefined, false);
+    if (['#namesakes', '#search-head', '#atlas'].includes(location.hash)) byId(location.hash.slice(1)).scrollIntoView();
+  }
   document.getElementById('body-choice').addEventListener('change',event=>changeWorld(event.target.value));
   for (const button of document.querySelectorAll('[data-example]')) button.onclick=()=>jump(button.dataset.example);
   for (const id of ['query','type','group']) byId(id).addEventListener(id==='query'?'input':'change',()=>filter());
@@ -241,7 +252,7 @@ async function start() {
   new ResizeObserver(draw).observe(canvas);
   window.addEventListener('hashchange',()=>{
     const value=new URLSearchParams(location.hash.slice(1)).get('feature');
-    if(value)jump(value);
+    if (value && allRecords.has(Number(value))) showFeature(value);
   });
 }
 

@@ -4,14 +4,56 @@
 <title>Moon and Mars Place Names · CoolCode</title><meta name="description" content="{{DESCRIPTION}}">
 <meta name="theme-color" content="#122329"><meta name="application-name" content="{{TOOL_ID}}">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
-<script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="./rings.css">
+<script type="module" src="./rings.mjs"></script>
+<script type="module" src="./app.mjs?v=rings"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <meta name="application-name" content="{{TITLE}}">
 <link rel="canonical" href="https://coolcode.ca/otherworldnames/">
 </head>
-<body><a class="skip" href="#explore">Skip to explorer</a>
+<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#explore">Skip to explorer</a>
+<header class="shell ring-header">
+  <h1>Otherworld Names</h1><a id="ring-entry" href="#rings=canada&amp;view=play">Play crater quiz ↑</a>
+</header>
+<script type="application/json" id="ring-data">{{RING_DATA}}</script>
+<div class="shell" id="ring-panel" hidden>
+  <section id="rings" aria-labelledby="ring-title">
+    <div class="ring-prompt">
+      <p class="ring-kicker">Canada on Mars <span id="ring-count"></span></p>
+      <h2 id="ring-title" tabindex="-1">Which crater is widest?</h2>
+      <p id="ring-hint">These Mars craters share names with Canadian towns. Pick one to compare sizes.</p>
+      <p id="ring-result" role="status"></p>
+    </div>
+    <div class="ring-stage">
+      <div id="ring-landscape" aria-hidden="true"></div>
+      <div id="ring-chart" hidden>
+        <div id="ring-scale">Crater widths to scale</div>
+        <div id="ring-circles"></div>
+        <button id="ring-zoom" aria-pressed="false" hidden></button>
+      </div>
+    </div>
+    <div class="ring-options">
+      <div id="ring-picks" role="group" aria-label="Pick the widest crater"></div>
+      <div id="ring-controls" hidden>
+        <button id="ring-next">Next trio →</button><button id="ring-reset">Try again</button>
+        <a id="ring-open" href="#atlas"></a>
+      </div>
+    </div>
+    <div class="ring-footer">
+      <details>
+        <summary>How we compare · USGS / IAU</summary>
+        <p>The USGS Gazetteer lists diameters of craters named by the IAU. These Mars entries have a Canadian town as their name origin. Circles show relative diameters, using unrounded values. The illustration imagines the landscape.</p>
+        <p>Open any name under the circles for the atlas and original record. The zoom enlarges only the smallest circle. Very small craters can be less than a pixel wide.</p>
+        <p><a href="https://planetarynames.wr.usgs.gov/GIS_Downloads">Gazetteer data ↗</a> · Retrieved <span id="ring-date"></span></p>
+      </details>
+      <button id="ring-copy">Copy challenge</button>
+      <label id="ring-fallback" hidden>Copy this link <input type="text" readonly></label>
+    </div>
+  </section>
+</div>
 <nav><div class="shell nav-inner"><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><div><a href="./crater-light/">Lunar crater observing planner</a><a href="#sources">Sources</a><a href="{{SOURCE_URL}}">GitHub ↗</a></div></div></nav>
-<header class="shell mast"><div><p class="overline">Planetary gazetteer</p><h1>Otherworld Names</h1></div><p>Where do names on the Moon and Mars come from? Trace a crater back to a Canadian town, or compare two features called Balboa. One commemorates an explorer and the other a place in Panama.</p></header>
+
 <main class="shell" id="explore">
+<div class="atlas-heading"><h2>Moon &amp; Mars atlas</h2><a href="#search-head">Find a name ↓</a></div>
 <div id="load-status" role="status">Opening the Gazetteer snapshot…</div>
 <section id="workbench" hidden aria-label="Planetary feature explorer">
 <div class="toolbar"><fieldset id="body-choice"><legend>Choose a world</legend>
@@ -52,7 +94,7 @@
 <p>The IAU Working Group for Planetary System Nomenclature approves feature names. USGS publishes the Gazetteer. This edition includes approved Moon and Mars records with mapped centres in its nightly GIS exports. Country and cultural group labels describe the origin of a name. The lunar satellite category contains lettered features named after nearby prominent craters.</p>
 <p id="dates">Site built {{BUILD_DATE}} UTC.</p>
 <p>The map shows a global equirectangular overview with east-positive longitude and planetocentric latitude. Dots represent centres. Gazetteer diameters or longest dimensions are shown where supplied. Mars imagery is colour-shaded MOLA relief. Lunar imagery is the LRO Wide Angle Camera mosaic. Both are supplied by NASA Solar System Treks.</p>
-<p>Searches and selections run locally in your browser. A permalink contains the numeric Gazetteer ID. No account or location access is needed.</p>
+<p>Searches and selections run locally in your browser. Atlas links include the numeric Gazetteer ID. Quiz links contain only the round and whether the answer is visible. Your guess stays on this page. No account or location access is needed.</p>
 <ul><li><a href="https://planetarynames.wr.usgs.gov/GIS_Downloads">Gazetteer downloads and coordinate systems ↗</a></li><li><a href="https://planetarynames.wr.usgs.gov/DescriptorTerms">Feature descriptors ↗</a> · <a href="https://planetarynames.wr.usgs.gov/Page/Categories">Naming themes ↗</a></li><li><a href="https://trek.nasa.gov/tiles/apidoc/trekAPI.html?body=moon">Moon Trek imagery ↗</a> · <a href="https://trek.nasa.gov/tiles/apidoc/trekAPI.html?body=mars">Mars Trek imagery ↗</a></li></ul>
 </div></section></main>
 <footer class="shell">Otherworld Names · <a href="https://coolcode.ca/">CoolCode.ca</a> <a href="https://coolcode.ca/report/?tool=otherworldnames" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

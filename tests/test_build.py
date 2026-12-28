@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -48,6 +49,24 @@ class BuildTests(unittest.TestCase):
             source = json.loads((output / probe["url"].rsplit("/", 1)[1]).read_text())
             self.assertTrue(source[probe["path"][0]])
             self.assertGreater(source[probe["count_at"]["path"][0]], 0)
+
+    def test_quiz_embeds_town_craters_safely_from_the_same_snapshot(self):
+        snapshot = self.root / "web/data/gazetteer.json.gz"
+        with gzip.open(snapshot) as handle:
+            data = json.load(handle)
+        f = next(row for row in data["bodies"]["Mars"]["features"] if row["id"] == 595)
+        f["name"] = "</script><script>test"
+        with gzip.open(snapshot, "wt") as handle:
+            json.dump(data, handle)
+        build(self.root)
+        page = (self.root / "dist/index.html").read_text()
+        self.assertNotIn(f["name"], page)
+        inline = json.loads(page.split('id="ring-data">')[1].split('</script>')[0])
+        self.assertEqual(inline["date"], data["retrieved"])
+        expected = [{k: item[k] for k in ("id", "name", "km")} for item in data["bodies"]["Mars"]["features"]
+                    if item["code"] == "AA" and item["group"] == "Canada" and item["origin"].startswith("Town in ")]
+        self.assertEqual(inline["rows"], expected)
+        self.assertTrue(any(row["name"] == f["name"] for row in inline["rows"]))
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

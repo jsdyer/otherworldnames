@@ -84,6 +84,12 @@ def build(root=ROOT):
             if placeholder not in page:
                 raise ValueError(f"Missing template placeholder: {placeholder}")
             page = page.replace(placeholder, escape(tool[key], quote=True))
+        # A tiny inline subset lets the game open before the full atlas loads.
+        ring_rows = [{k: f[k] for k in ("id", "name", "km")}
+                     for f in data["bodies"]["Mars"]["features"]
+                     if f["code"] == "AA" and f["group"] == "Canada" and f["origin"].startswith("Town in ")]
+        ring_data = json.dumps({"date": date, "rows": ring_rows}, separators=(",", ":")).replace("<", r"\u003c")
+        page = page.replace("{{RING_DATA}}", ring_data)
         page = page.replace("{{BUILD_DATE}}", datetime.now(timezone.utc).date().isoformat())
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
